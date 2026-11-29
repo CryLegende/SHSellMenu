@@ -42,10 +42,13 @@ public final class SellMenus implements Listener {
     public void open(Player player) {
         if (!player.hasPermission(SHSellMenu.USE_PERMISSION)) {
             plugin.texts().send(player, "no-permission");
+            plugin.playSound(player, "sounds.refus");
         } else if (!shop.canSellHere(player)) {
             plugin.texts().send(player, "unavailable-here");
+            plugin.playSound(player, "sounds.refus");
         } else if (!shop.isPlayerLoaded(player)) {
             plugin.texts().send(player, "loading");
+            plugin.playSound(player, "sounds.refus");
         } else {
             player.openInventory(new SellMenu(plugin, shop, player).getInventory());
             plugin.playSound(player, "sounds.open");
@@ -77,6 +80,7 @@ public final class SellMenus implements Listener {
         if (menu.isConfirm(slot)) {
             if (!menu.isEmpty()) close(player, menu, true);
         } else if (menu.isCancel(slot)) {
+            plugin.playSound(player, "sounds.navigation");
             close(player, menu, false);
         } else if (menu.isDepositSlot(slot)) {
             switch (event.getClick()) {
@@ -247,6 +251,10 @@ public final class SellMenus implements Listener {
 
     private void report(Player player, SaleRunner.Sale sale) {
         int left = sale.left.stream().mapToInt(ItemStack::getAmount).sum();
+        if (sale.sold == 0 && (left > 0 || sale.failed)) {
+            // rien n'a pu être vendu : tout revient au joueur (une vente réussie a le son de ShopGUIPlus)
+            plugin.playSound(player, "sounds.refus");
+        }
         if (sale.sold > 0) {
             plugin.texts().send(player, "sold", "%quantity%", plugin.formatAmount(sale.sold), "%price%", plugin.formatMoney(sale.money));
         }

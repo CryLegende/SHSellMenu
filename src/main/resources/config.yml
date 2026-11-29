@@ -53,9 +53,23 @@ main-menu:
   # ShopGUIPlus) sont remplacés pour le joueur qui ouvre le menu. Les codes & et &#RRGGBB du résultat sont lus.
   placeholders: true
 
-# Sons : clé du jeu ("minecraft:ui.button.click") ; "" = aucun son. Le son de vente est celui de ShopGUIPlus.
+# Sons (charte des sons SkyHand) : clé du jeu, volume et pitch ; "" = aucun son. Le son de vente est celui de ShopGUIPlus.
 sounds:
-  open: "minecraft:ui.button.click"
+  # ouverture du menu par la commande : aucun bruit (ouvrir un menu par une commande ne fait pas de son)
+  open:
+    sound: ""
+    volume: 0.25
+    pitch: 1.0
+  # bouton Annuler : le menu se ferme et rend les objets
+  navigation:
+    sound: "minecraft:item.book.page_turn"
+    volume: 0.8
+    pitch: 1.0
+  # menu refusé (permission, lieu, chargement) ou rien n'a pu être vendu
+  refus:
+    sound: "minecraft:entity.villager.no"
+    volume: 0.6
+    pitch: 1.0
 
 # Affichage des sommes : motif Java DecimalFormat et langue des séparateurs (en : 1,088.5 ; fr : 1 088,5)
 price-format: "#,##0.##"

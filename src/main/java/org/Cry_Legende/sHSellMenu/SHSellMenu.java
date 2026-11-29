@@ -11,6 +11,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -161,10 +162,26 @@ public final class SHSellMenu extends JavaPlugin implements Listener {
         return displayKey;
     }
 
-    /** Son de config.yml (clé du jeu, par exemple minecraft:ui.button.click) ; vide = aucun. */
+    /**
+     * Son de config.yml sous « sounds » : clé du jeu (par exemple minecraft:ui.button.click), volume et pitch ; vide = aucun.
+     * L'ancien format, la clé seule, est toujours lu (volume et pitch 1).
+     */
     public void playSound(Player player, String key) {
-        String sound = getConfig().getString(key, "").trim();
-        if (!sound.isEmpty()) player.playSound(player, sound.toLowerCase(Locale.ROOT), 1f, 1f);
+        FileConfiguration config = getConfig();
+        String sound;
+        float volume = 1f;
+        float pitch = 1f;
+        if (config.isConfigurationSection(key)) {
+            sound = config.getString(key + ".sound");
+            if (config.contains(key + ".volume")) volume = (float) config.getDouble(key + ".volume");
+            if (config.contains(key + ".pitch")) pitch = (float) config.getDouble(key + ".pitch");
+        } else {
+            sound = config.getString(key);
+        }
+        if (sound == null) return;
+        sound = sound.trim();
+        if (sound.isEmpty() || sound.equalsIgnoreCase("none")) return;
+        player.playSound(player, sound.toLowerCase(Locale.ROOT), volume, pitch);
     }
 
     /** Somme suivie du nom de sa monnaie (messages.yml : currency-<MONNAIE>). */
