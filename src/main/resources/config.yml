@@ -7,7 +7,7 @@
 # Retouche aussi deux menus de ShopGUIPlus : le bouton de vente du menu de quantité (amount-menu) et les placeholders
 # de PlaceholderAPI du menu principal (main-menu).
 #
-#   /sell                 (sans argument) Ouvre le menu de vente. /sell hand, /sell all... ne changent pas.
+#   /sell                 (sans argument) Ouvre le menu de vente. /sell hand, /sell all... restent celles de ShopGUIPlus.
 #   /vendre               Ouvre le menu de vente.
 #   /shsellmenu reload    Recharge config.yml et messages.yml. Un fichier illisible annule le rechargement.
 #
