@@ -45,10 +45,18 @@ public final class SHSellMenu extends JavaPlugin implements Listener {
     private volatile Set<String> openCommands = Set.of();
     private volatile DecimalFormat priceFormat;
     private volatile DecimalFormat amountFormat;
+    /** Réglages de config.yml, complétés par les options nouvelles du jar. */
+    private volatile YamlConfiguration config = new YamlConfiguration();
 
     @Override
     public void onEnable() {
-        saveDefaultConfig();
+        try {
+            config = ConfigFiles.read(this, "config.yml");
+        } catch (ConfigFiles.ReadError e) {
+            getLogger().severe(e.file() + " illisible, réglages du jar utilisés : " + e.detail());
+            config = new YamlConfiguration();
+            config.setDefaults(ConfigFiles.bundled(this, "config.yml"));
+        }
         texts.load();
         loadSettings();
         try {
@@ -134,16 +142,17 @@ public final class SHSellMenu extends JavaPlugin implements Listener {
      * l'ancienne configuration reste active. Un menu déjà ouvert garde sa disposition.
      */
     private void reloadFiles(CommandSender sender) {
+        YamlConfiguration loadedConfig;
         YamlConfiguration loadedMessages;
         try {
-            ConfigFiles.read(this, "config.yml");
+            loadedConfig = ConfigFiles.read(this, "config.yml");
             loadedMessages = ConfigFiles.read(this, "messages.yml");
         } catch (ConfigFiles.ReadError e) {
             getLogger().severe("Reload annulé, " + e.file() + " illisible : " + e.detail());
             texts.send(sender, "reload-error", "%file%", e.file(), "%error%", e.detail());
             return;
         }
-        reloadConfig();
+        config = loadedConfig;
         texts.apply(loadedMessages);
         loadSettings();
         texts.send(sender, "reloaded");
@@ -152,6 +161,11 @@ public final class SHSellMenu extends JavaPlugin implements Listener {
     // =========================================================================
     //  OUTILS COMMUNS
     // =========================================================================
+
+    @Override
+    public @NotNull FileConfiguration getConfig() {
+        return config;
+    }
 
     public Texts texts() {
         return texts;
