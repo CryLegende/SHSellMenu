@@ -29,7 +29,7 @@ Utilisé sur : **Opale**.
 ## Dépendances
 
 - Obligatoires : `ShopGUIPlus` (1.113)
-- Optionnelles : `SHInventoryPages` (les objets rendus vont dans les autres pages si l'inventaire est plein, sinon au sol), `PlaceholderAPI` (placeholders du menu principal de ShopGUIPlus)
+- Optionnelles : `SHInventoryPages` (les objets rendus vont dans les autres pages si l'inventaire est plein, sinon le reste est posé sur le joueur comme avec /give), `PlaceholderAPI` (placeholders du menu principal de ShopGUIPlus)
 
 La vente (`ShopManager#handleItemSell`) et les réglages `Settings` de ShopGUIPlus ne font pas partie de son API publiée : ils sont résolus au démarrage. Si une mise à jour de ShopGUIPlus les a changés, le plugin se désactive avec un message dans la console.
 
